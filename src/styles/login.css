@@ -30,6 +30,9 @@ input:focus {
 
 .loginForm form input {
     height: 2rem;
+    border: 1px solid rgba(45, 45, 45, .6);
+    border-radius: .3rem;
+    padding: .2rem;
 }
 
 .btn {
@@ -75,11 +78,10 @@ input:focus {
     margin: 1rem 0 0;
 }
 
-.error {
+.error, .success {
     width: fit-content;
     padding: 10px;
     height: 3rem;
-    background-color: red;
     margin-top: 1rem;
     color: white;
     display: flex;
@@ -88,6 +90,35 @@ input:focus {
     animation: fadein 1s ease forwards;
     transition: opacity 1s ease;
     position: absolute;
+    gap: 1rem;
+}
+
+.error {
+     background-color: red;
+}
+
+.success {
+     background-color: rgb(12, 205, 12);
+}
+
+.error button{
+    border: none;
+    background-color: white;
+    color: red;
+    font-size: 1rem;
+    font-weight: 900;
+    padding: .21rem;
+    border-radius: 4px;
+}
+
+.success button:hover {
+    background-color: rgb(45, 223, 14);
+    color: white;
+}
+
+.error button:hover {
+    background-color: red;
+    color: white;
 }
 
 @keyframes fadein {

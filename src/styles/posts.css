@@ -1,0 +1,87 @@
+
+
+.posts-wrapper form {
+    display: flex;
+    flex-direction: column;
+    max-width: 550px;
+    margin: 1rem auto;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+.posts-wrapper form input[type='text'], textarea {
+   height: 30px;
+   border-color: rgb(45, 45, 45);
+   border-radius: 4px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem
+}
+.checkbox input {
+   transform: scale(2.5);
+    outline: darkblue;
+}
+
+.createBtn {
+    background-color: darkblue;
+    border: none;
+    color: white;
+    padding: .5rem 3rem;
+    font-size: 1.1rem;
+    display: block;
+    margin: 1rem auto;
+    border-radius: .51rem;
+    transition: transform .3s ease;
+}
+
+.createBtn:hover {
+    transform: translate(2px, -3px);
+    box-shadow: 2px 1px 3px rgb(12, 142, 179);
+}
+
+
+.error, .success {
+    width: fit-content;
+    padding: 10px;
+    height: 3rem;
+    margin-top: 1rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    border-radius: 0rem .4rem .4rem 0;
+    animation: fadein 1s ease forwards;
+    transition: opacity 1s ease;
+    position: absolute;
+    gap: 1rem;
+}
+
+.error {
+     background-color: red;
+}
+
+.success {
+     background-color: rgb(12, 205, 12);
+}
+
+.error button{
+    border: none;
+    background-color: white;
+    color: red;
+    font-size: 1rem;
+    font-weight: 900;
+    padding: .21rem;
+    border-radius: 4px;
+}
+
+.success button:hover {
+    background-color: rgb(45, 223, 14);
+    color: white;
+}
+
+.error button:hover {
+    background-color: red;
+    color: white;
+}
