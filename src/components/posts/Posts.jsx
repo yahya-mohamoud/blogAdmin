@@ -15,7 +15,6 @@ function Posts() {
 
     const handleCheckbox = (e) => {
         const status =  e.target.checked;
-        console.log(status)
         setPublilshed(status)
     }
     const handleSubmit = async (e) => {
@@ -32,7 +31,6 @@ function Posts() {
         })
 
         const data = await res.json()
-        console.log(data)
         if (!res.ok) {
             setError(data.message)
             console.log(data.message)
