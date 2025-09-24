@@ -8,6 +8,7 @@ import Signup from './components/auth/Signup'
 import Home from "./components/Home.jsx"
 import { jwtDecode } from 'jwt-decode'
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
+import EditPost from './components/posts/EditPost.jsx'
 export const AuthContext = createContext()
 function App() {
   const [token, setToken] = useState("")
@@ -45,6 +46,7 @@ useEffect(() => {
             </ProtectedRoute>
           }
           />
+          <Route path='/posts/:id/edit' element={<EditPost />} />
         </Routes>
       </BrowserRouter>
     </AuthContext.Provider>

@@ -154,7 +154,6 @@ function Home() {
             console.log(error)
         }
     }
-
     return (
         <section className='home-section'>
             {error &&
@@ -181,7 +180,7 @@ function Home() {
             {token &&
                 <>
                     <div className=' published'>
-                        <h1>published posts</h1>
+                        <h1 className='head'>published posts</h1>
                         <div className="posts-wrapper">
 
                             {publishedPosts.map(post => {
@@ -192,7 +191,7 @@ function Home() {
                                         <NavLink to={`/posts/${post.id}`}>See more</NavLink>
                                         <div className="btns">
                                             <button onClick={() => { handleUnpublish(post.id) }}>Un-publish</button>
-                                            <button>edit</button>
+                                            <button className='edit'><NavLink to={`/posts/${post.id}/edit`}>Edit</NavLink></button>
                                             <button onClick={() => handleDeletePost(post.id)}>delete</button>
                                         </div>
                                     </div>
@@ -201,26 +200,29 @@ function Home() {
                         </div>
                     </div>
 
-                    <div className="unpublished posts-wrapper">
-                        <h1>unpublished posts</h1>
+                    <div className="unpublished ">
+                        <h1 className='head'>unpublished posts</h1>
+                        <div className="post-wrapper">
 
-                        {unpublishedPosts.map(post => {
-                            return <div className="post-card" key={post.id}>
-                                <div className="posts">
-                                    <img src={post.imageUrl} alt="" width={"400px"} height={"300px"} />
+                            {unpublishedPosts.map(post => {
+                                return <div className="post-card" key={post.id}>
+                                    <div className="posts">
+                                        <img src={post.imageUrl} alt="" width={"400px"} height={"300px"} />
 
-                                    <h1>{post.title}</h1>
-                                    <NavLink to={`/posts/${post.id}`}>See more</NavLink>
-                                    <div className="btns">
-                                        <button onClick={() => { togglePublish(post.id) }}>publish</button>
-                                        <button>edit</button>
-                                        <button onClick={() => handleDeletePost(post.id)}>delete</button>
+                                        <h1>{post.title}</h1>
+                                        <NavLink to={`/posts/${post.id}`}>See more</NavLink>
+                                        <div className="btns">
+                                            <button onClick={() => { togglePublish(post.id) }}>publish</button>
+                                            <button className='edit'><NavLink to={`/posts/${post.id}/edit`}>Edit</NavLink></button>
+                                            <button onClick={() => handleDeletePost(post.id)}>delete</button>
 
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        })}
+                            })}
+                        </div>
                     </div>
+
                 </>
 
             }

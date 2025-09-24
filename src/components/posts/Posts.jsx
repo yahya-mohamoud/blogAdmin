@@ -2,6 +2,8 @@ import { useContext, useState } from "react"
 import { AuthContext } from "../../App"
 import "../../styles/posts.css"
 import { Editor } from "@tinymce/tinymce-react"
+import btnHandlers from "../../../btnHandlers"
+import { editorConfig } from "../../../editorConfig"
 
 
 const apiKey = import.meta.env.VITE_TINYMCE_API_KEY
@@ -10,11 +12,11 @@ function Posts() {
     const [content, setContent] = useState("")
     const [imageUrl, setImageUrl] = useState("")
     const [published, setPublilshed] = useState(false)
-    const { token, setToken,success, setSuccess } = useContext(AuthContext)
+    const { token, setToken, success, setSuccess } = useContext(AuthContext)
     const [error, setError] = useState("")
 
     const handleCheckbox = (e) => {
-        const status =  e.target.checked;
+        const status = e.target.checked;
         setPublilshed(status)
     }
     const handleSubmit = async (e) => {
@@ -41,25 +43,17 @@ function Posts() {
         setTitle("")
     }
 
-     const handleCloseBtn = (e) => {
-        e.preventDefault()
-        setError("")
-    }
-    const handleSuccessBtn = (e) => {
-        e.preventDefault()
-        setSuccess("")
-    }
     return (
         <div className="posts-wrapper">
-             {error &&
+            {error &&
                 <div className="error">
                     <h4>{error}</h4>
-                    <button onClick={handleCloseBtn}>X</button>
+                    <button onClick={btnHandlers.handleCloseBtn}>X</button>
                 </div>}
             {success &&
                 <div className="success">
                     <h4>{success}</h4>
-                    <button onClick={handleSuccessBtn}>X</button>
+                    <button onClick={btnHandlers.handleSuccessBtn}>X</button>
                 </div>}
             <form onSubmit={handleSubmit}>
                 <label htmlFor="title">Post Title</label>
@@ -77,20 +71,7 @@ function Posts() {
                     apiKey={apiKey}
                     value={content}
                     id="content"
-                    init={{
-                        height: 300,
-                        menubar: false,
-                       plugins: "advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table help wordcount",
-                        toolbar:
-                            `undo redo | 
-                            formatselect | 
-                            bold italic underline strikethrough | 
-                            blockquote code | 
-                            alignleft aligncenter alignright | 
-                            bullist numlist | 
-                            link image`,
-                    }}
-
+                    init={editorConfig}
                     onEditorChange={(newContent) => setContent(newContent)}
                     placeholder="Post content"
                 />
@@ -105,12 +86,12 @@ function Posts() {
                     required
                 />
                 <div className="checkbox">
-                <label htmlFor="checkbox">Publish the Post:</label>
-                <input 
-                    type="checkbox"
-                    name="published"
-                    value={published}
-                    onChange={handleCheckbox}
+                    <label htmlFor="checkbox">Publish the Post:</label>
+                    <input
+                        type="checkbox"
+                        name="published"
+                        value={published}
+                        onChange={handleCheckbox}
                     />
                 </div>
                 <button type="submit" className="createBtn">Create Post</button>

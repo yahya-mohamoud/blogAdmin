@@ -3,22 +3,15 @@ import "../../styles/login.css"
 import { useNavigate } from "react-router"
 import { AuthContext } from "../../App"
 import { NavLink } from "react-router"
+import btnHandlers from "../../../btnHandlers"
 
 function Login() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
-   
+
     const { token, setToken, setError, error, setSuccess, success } = useContext(AuthContext)
     const navigate = useNavigate();
 
-    const handleCloseBtn = (e) => {
-        e.preventDefault()
-        setError("")
-    }
-    const handleSuccessBtn = (e) => {
-        e.preventDefault()
-        setSuccess("")
-    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -48,18 +41,18 @@ function Login() {
             console.error("Error Loading in: ", error.message)
         }
     }
-
+    console.log(error)
     return (
         <>
             {error &&
                 <div className={"error"}>
                     <h4>{error}</h4>
-                    <button onClick={handleCloseBtn}>X</button>
+                    <button onClick={btnHandlers.handleCloseBtn}>X</button>
                 </div>}
             {success &&
                 <div className={"success"}>
                     <h4>{success}</h4>
-                    <button onClick={handleSuccessBtn}>X</button>
+                    <button onClick={btnHandlers.handleCloseBtn}>X</button>
                 </div>}
 
             <div className="loginForm">
