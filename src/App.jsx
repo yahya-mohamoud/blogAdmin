@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from 'react'
 // import './App.css'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import Login from './components/auth/Login'
 import Posts from './components/posts/Posts'
 import Navbar from './components/Navbar'
@@ -12,8 +12,9 @@ import EditPost from './components/posts/EditPost.jsx'
 export const AuthContext = createContext()
 function App() {
   const [token, setToken] = useState("")
-   const [error, setError] = useState("")
-   const [success, setSuccess] = useState("")
+  const [error, setError] = useState("")
+  const [success, setSuccess] = useState("")
+
 
 useEffect(() => {
     const storedToken = localStorage.getItem("token")
@@ -26,12 +27,11 @@ useEffect(() => {
     }
   }, [])
 
-
-
   function logout() {
     localStorage.removeItem("token")
     setToken(null)
   }
+
   return (
     <AuthContext.Provider value={{ token, setToken, logout, success, setSuccess, error, setError }}>
       <BrowserRouter>

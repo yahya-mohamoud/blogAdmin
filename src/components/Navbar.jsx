@@ -1,6 +1,6 @@
 import { useContext } from "react"
 import "../styles/navbar.css"
-import { NavLink } from "react-router-dom"
+import { Navigate, NavLink, useNavigate } from "react-router-dom"
 import { AuthContext } from "../App"
 import image from "../assets/image.png"
 import { jwtDecode } from "jwt-decode"
@@ -13,13 +13,18 @@ function Navbar() {
         user = decode.username
         email = decode.email
     }
+
+    const handleLogout = () =>{
+        logout()
+        Navigate("/auth/login")
+    } 
     return (
         <div className="navbar">
             <NavLink to="/"><h2>Dashboard</h2></NavLink>
             <div className="lists">
                 <NavLink to="/" >
                     {({ isActive }) => (
-                        <span className={isActive ? "active" : ""}>Home</span>
+                        <span className={isActive ? "active home" : ""}>Home</span>
                     )}
                 </NavLink>
                 {token ? (
@@ -35,7 +40,7 @@ function Navbar() {
                             </div>
                             <div className="hidden">
                                 <h6>{email}</h6>
-                                <button type='submit' className='logout' onClick={logout}>Logout</button>
+                                <button type='submit' className='logout' onClick={handleLogout}>Logout</button>
                             </div>
                         </div>
                 ) : (

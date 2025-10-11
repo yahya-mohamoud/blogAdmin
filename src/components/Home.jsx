@@ -70,7 +70,6 @@ function Home() {
 
             } catch (err) {
                 setError(err.message)
-                // console.log(err)
             }
         }
         if (token) {
