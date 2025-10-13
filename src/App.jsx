@@ -9,14 +9,19 @@ import Home from "./components/Home.jsx"
 import { jwtDecode } from 'jwt-decode'
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
 import EditPost from './components/posts/EditPost.jsx'
+import Users from './components/users/Users.jsx'
+import Forget from './components/auth/Reset.jsx'
+import ConfirmEmail from './components/auth/ConfirmEmail.jsx'
+import Reset from './components/auth/Reset.jsx'
 export const AuthContext = createContext()
 function App() {
   const [token, setToken] = useState("")
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
+  const [refresh, setRefresh] = useState()
 
 
-useEffect(() => {
+  useEffect(() => {
     const storedToken = localStorage.getItem("token")
     if (storedToken) {
       if (isTokenExpired(storedToken)) {
@@ -33,13 +38,15 @@ useEffect(() => {
   }
 
   return (
-    <AuthContext.Provider value={{ token, setToken, logout, success, setSuccess, error, setError }}>
+    <AuthContext.Provider value={{ token, setToken, logout, success, setSuccess, error, setError, refresh, setRefresh }}>
       <BrowserRouter>
         <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path='/auth/login' element={<Login />} />
           <Route path='/auth/signup' element={<Signup />} />
+          <Route path='/auth/confirm' element={<ConfirmEmail />} />
+          <Route path='/auth/reset' element={<Reset />} />
           <Route path='/posts/create' element={
             <ProtectedRoute>
               <Posts />
@@ -47,6 +54,7 @@ useEffect(() => {
           }
           />
           <Route path='/posts/:id/edit' element={<EditPost />} />
+          <Route path='/users' element={<Users />} />
         </Routes>
       </BrowserRouter>
     </AuthContext.Provider>

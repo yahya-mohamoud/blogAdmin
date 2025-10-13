@@ -1,0 +1,22 @@
+.userCard {
+    width: 300px;
+    background-color: darkblue;
+    margin: 1rem;
+    padding: 1rem;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    border-radius: .5rem;
+}
+
+.user-btns{
+    display: flex;
+    gap: 1rem;
+    margin: 1rem auto 0; 
+}
+
+.userbtn{
+    padding: .4rem;
+    font-size: 1rem;
+}

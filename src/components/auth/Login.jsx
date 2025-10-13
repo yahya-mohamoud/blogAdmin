@@ -1,8 +1,8 @@
 import { useState, useEffect, useContext } from "react"
 import "../../styles/login.css"
-import { useNavigate } from "react-router"
+import { useNavigate } from "react-router-dom"
 import { AuthContext } from "../../App"
-import { NavLink } from "react-router"
+import { NavLink } from "react-router-dom"
 import btnHandlers from "../../../btnHandlers"
 
 function Login() {
@@ -41,7 +41,6 @@ function Login() {
             console.error("Error Loading in: ", error.message)
         }
     }
-    console.log(error)
     return (
         <>
             {error &&
@@ -80,6 +79,7 @@ function Login() {
 
                 </form>
                 <p className="para">Don't have an account <span><NavLink to="/auth/signup">Register here</NavLink></span></p>
+                <p className="forget"><NavLink className="forget" to="/auth/confirm">Forget Password</NavLink></p>
             </div>
         </>
 

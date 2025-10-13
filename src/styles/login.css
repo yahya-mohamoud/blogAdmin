@@ -121,6 +121,13 @@ input:focus {
     color: white;
 }
 
+a.forget {
+    text-align: center;
+    margin: 0 auto;
+    display: inline-block;
+    color: blue;
+}
+
 @keyframes fadein {
     0% {
         transform: translateX(-100%);
