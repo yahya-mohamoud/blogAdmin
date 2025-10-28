@@ -75,3 +75,10 @@
     display: flex;
 }
 
+@media (min-width: 1500px) {
+    .navbar {
+        max-width: 1500px;
+        padding: .5rem 1rem;
+        margin: 0 auto;
+    }
+}

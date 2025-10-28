@@ -1,51 +1,103 @@
-body {
-   padding: 0;
-   margin: 0;
-   box-sizing: border-box; 
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.header, .head {
+    text-align: center;
+    padding: 1rem;
 }
 
 .posts-wrapper {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    grid-template-rows: 1fr 1fr 1fr;
     gap: 1rem;
+    margin: 2rem;
 }
 
+.post-card {
+    min-width: 250px;
+    min-height: 290px;
+    border-radius: 1rem;    
+}
+
+.post-card:nth-child(5) {
+    grid-area: 2 / 2 / 3 /4;
+    background-color: tomato;
+}
+
+.post-card:nth-child(5) img {
+    object-position: center;
+    object-fit:cover;
+}
 .posts {
-    display: flex;
-    flex-direction: column;
-    max-width: 340px;
+    width: 100%;
+    height: 100%;
     background-color: white;
-    margin: 0 auto;
-    border-radius: 1rem;
+    font-size: 13px;
     overflow: hidden;
+    border-radius: .81rem;
+    box-shadow: 1px 1px 4px 1px gray;
 }
 
-.head, .head {
-    text-align: center;
-    margin-block-end: 1rem;
-    padding-inline-start: 1rem;
-}
-.btns {
-    display: flex;
-    padding: 1rem;
-}
-
-.edit a{
-    color: black;
-    text-decoration: none;
-}
 .posts img {
     width: 100%;
-    height: 220px;
+    height: 12rem;
+    max-height: 400px;
     object-fit: cover;
-    object-position: bottom;
+    object-position: center;
+    box-shadow: 1px 0 5px 1px gray;
+    aspect-ratio: 9 / 16;
 }
 
-.posts button {
-    width: 100px;
-    padding: .4rem .3rem;
+.titles {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btns {
+    display: flex;
+    padding: .8rem;
+    gap: 1rem;
+    font-size: 1.5rem;
+    justify-content: center;
+}
+
+.edit {
+    background-color: rgb(103, 237, 123);
+}
+
+.home-btns{
+    padding: .4rem .8rem;
     border: none;
-    /* display: block; */
-    margin: 5px auto;
-    border-radius: .51rem;
+    border-radius: .4rem;
+}
+
+@media (max-width: 978px) {
+    .posts-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .post-card:nth-child(5){
+        grid-area: 3 / 1 / 4 / 3;
+    }
+}
+@media (max-width: 685px) {
+    .posts-wrapper {
+        grid-template-columns: 1fr;
+    }
+    .post-card:nth-child(5){
+        grid-area: 3 / 1 / 4 / 2;
+    }
+}
+
+@media (min-width: 1300px) {
+    .home-section {
+        max-width: 1300px;
+        margin: 0 auto;
+    }
 }

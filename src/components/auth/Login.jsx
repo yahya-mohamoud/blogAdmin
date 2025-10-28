@@ -44,14 +44,14 @@ function Login() {
     return (
         <>
             {error &&
-                <div className={"error"}>
+                <div className="error">
                     <h4>{error}</h4>
-                    <button onClick={btnHandlers.handleCloseBtn}>X</button>
+                    <button onClick={(e) => { btnHandlers.handleCloseBtn(e, setError) }}>X</button>
                 </div>}
             {success &&
-                <div className={"success"}>
+                <div className="success">
                     <h4>{success}</h4>
-                    <button onClick={btnHandlers.handleCloseBtn}>X</button>
+                    <button onClick={(e) => { btnHandlers.handleSuccessBtn(e, setSuccess) }}>X</button>
                 </div>}
 
             <div className="loginForm">

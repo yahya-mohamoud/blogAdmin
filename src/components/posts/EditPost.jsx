@@ -6,6 +6,7 @@ import image from "../../assets/image.png"
 import { editorConfig } from "../../../editorConfig"
 import btnHandlers from "../../../btnHandlers"
 const apiKey = import.meta.env.VITE_TINYMCE_API_KEY
+
 function EditPost() {
     const { error, setError, token, refresh, setRefresh, success, setSuccess } = useContext(AuthContext)
     const [content, setContent] = useState("")
@@ -80,12 +81,12 @@ function EditPost() {
             {error &&
                 <div className="error">
                     <h4>{error}</h4>
-                    <button onClick={btnHandlers.handleCloseBtn}>X</button>
+                    <button onClick={(e) => {btnHandlers.handleCloseBtn(e, setError)}}>X</button>
                 </div>}
             {success &&
                 <div className="success">
                     <h4>{success}</h4>
-                    <button onClick={btnHandlers.handleSuccessBtn}>X</button>
+                    <button onClick={(e) => {btnHandlers.handleSuccessBtn(e, setSuccess)}}>X</button>
                 </div>}
             <form onSubmit={handleEditPost}>
                 <label htmlFor="title">Post Title</label>

@@ -16,7 +16,7 @@ function Home() {
     let user;
     if (token) {
         const decoded = jwtDecode(token)
-        user = decoded.username
+        user = decoded.username.toUpperCase()
     }
     useEffect(() => {
         const fetchPosts = async () => {
@@ -168,7 +168,7 @@ function Home() {
             <div className="header">
                 {token ? (
                     <div className="great">
-                        <h1>welcome again @{user}</h1>
+                        <h1>welcome again {user}</h1>
                     </div>
                 ) : (
                     <div className="great">
@@ -178,20 +178,24 @@ function Home() {
             </div>
             {token &&
                 <>
-                    <div className=' published'>
+                    <div className='published'>
                         <h1 className='head'>published posts</h1>
                         <div className="posts-wrapper">
 
                             {publishedPosts.map(post => {
                                 return <div className="post-card" key={post.id}>
-                                    <div className="posts">
-                                        <img src={post.imageUrl} alt="" width={"400px"} height={"300px"} />
+                                    <div className="posts" key={post.id}>
+                                        <div className="image">
+                                            <img src={post.imageUrl} alt="" />
+                                        </div>
+                                        <div className="titles">
                                         <h1>{post.title}</h1>
-                                        <NavLink to={`/posts/${post.id}`}>See more</NavLink>
+                                        {/* <NavLink to={`/posts/${post.id}`}>See more</NavLink> */}
                                         <div className="btns">
-                                            <button onClick={() => { handleUnpublish(post.id) }}>Un-publish</button>
-                                            <button className='edit'><NavLink to={`/posts/${post.id}/edit`}>Edit</NavLink></button>
-                                            <button onClick={() => handleDeletePost(post.id)}>delete</button>
+                                            <button className='home-btns unpublish' onClick={() => { handleUnpublish(post.id) }}>Un-publish</button>
+                                            <button className='home-btns  edit' ><NavLink to={`/posts/${post.id}/edit`}>Edit</NavLink></button>
+                                            <button className='home-btns dltBtn' onClick={() => handleDeletePost(post.id)}>delete</button>
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
@@ -201,7 +205,7 @@ function Home() {
 
                     <div className="unpublished ">
                         <h1 className='head'>unpublished posts</h1>
-                        <div className="post-wrapper">
+                        <div className="posts-wrapper">
 
                             {unpublishedPosts.map(post => {
                                 return <div className="post-card" key={post.id}>

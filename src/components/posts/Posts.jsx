@@ -44,16 +44,16 @@ function Posts() {
     }
 
     return (
-        <div className="posts-wrapper">
+        <div className="wrapper">
             {error &&
                 <div className="error">
                     <h4>{error}</h4>
-                    <button onClick={btnHandlers.handleCloseBtn}>X</button>
+                    <button onClick={(e) => { btnHandlers.handleCloseBtn(e, setError) }}>X</button>
                 </div>}
             {success &&
                 <div className="success">
                     <h4>{success}</h4>
-                    <button onClick={btnHandlers.handleSuccessBtn}>X</button>
+                    <button onClick={(e) => { btnHandlers.handleSuccessBtn(e, setSuccess) }}>X</button>
                 </div>}
             <form onSubmit={handleSubmit}>
                 <label htmlFor="title">Post Title</label>

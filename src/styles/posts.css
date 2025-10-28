@@ -1,6 +1,4 @@
-
-
-.posts-wrapper form {
+.wrapper form {
     display: flex;
     flex-direction: column;
     max-width: 550px;
@@ -9,7 +7,7 @@
     font-size: 1.2rem;
 }
 
-.posts-wrapper form input[type='text'], textarea {
+.wrapper form input[type='text'], textarea {
    height: 30px;
    border-color: rgb(45, 45, 45);
    border-radius: 4px;
@@ -88,4 +86,14 @@
 .error button:hover {
     background-color: red;
     color: white;
+}
+
+@media (min-width: 1500px) {
+    body{
+        margin: 0 auto;
+    }
+    .wrapper {
+        max-width: 1500px;
+        margin: 0 auto;
+    }
 }

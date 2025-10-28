@@ -1,10 +1,10 @@
-const handleSuccessBtn = (e) => {
+const handleSuccessBtn = (e, setSuccess) => {
         e.preventDefault()
         setSuccess("")
 }
 
     
-const handleCloseBtn = (e) => {
+const handleCloseBtn = (e, setError) => {
         e.preventDefault()
         setError("")
 }
