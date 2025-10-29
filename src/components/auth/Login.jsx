@@ -79,7 +79,7 @@ function Login() {
 
                 </form>
                 <p className="para">Don't have an account <span><NavLink to="/auth/signup">Register here</NavLink></span></p>
-                <p className="forget"><NavLink className="forget" to="/auth/confirm">Forget Password</NavLink></p>
+                {/* <p className="forget"><NavLink className="forget" to="/auth/confirm">Forget Password</NavLink></p> */}
             </div>
         </>
 

@@ -16,7 +16,7 @@ function Home() {
     let user;
     if (token) {
         const decoded = jwtDecode(token)
-        user = decoded.username.toUpperCase()
+        user = decoded.user.toUpperCase()
     }
     useEffect(() => {
         const fetchPosts = async () => {

@@ -10,7 +10,7 @@ function Navbar() {
     let email;
     if (token) {
         const decode = jwtDecode(token)
-        user = decode.username
+        user = decode.user
         email = decode.email
     }
 
