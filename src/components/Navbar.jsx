@@ -8,10 +8,12 @@ function Navbar() {
     const { token, setToken, logout } = useContext(AuthContext)
     let user;
     let email;
+    let role;
     if (token) {
         const decode = jwtDecode(token)
         user = decode.user
         email = decode.email
+        role = decode.role
     }
 
     const handleLogout = () =>{
@@ -19,44 +21,18 @@ function Navbar() {
         Navigate("/auth/login")
     } 
     return (
-        <div className="navbar">
-            <NavLink to="/"><h2>Dashboard</h2></NavLink>
-            <div className="lists">
-                <NavLink to="/" >
-                    {({ isActive }) => (
-                        <span className={isActive ? "active home" : ""}>Home</span>
-                    )}
-                </NavLink>
-                {token ? (
-                    
-                        <div className="avatar">
-                             <NavLink to="/posts/create" >
-                            {({ isActive }) => (
-                                <span className={isActive ? "active" : ""}>Create</span>
-                            )}</NavLink>
-                            <div className="face">
-                                <img src={image} alt="" />
-                                <h3>@{user}</h3>
-                            </div>
-                            <div className="hidden">
-                                <h6>{email}</h6>
-                                <button type='submit' className='logout' onClick={handleLogout}>Logout</button>
-                            </div>
-                        </div>
-                ) : (
-                    <>
-                        <NavLink to="/auth/signup" >
-                            {({ isActive }) => (
-                                <span className={isActive ? "active" : ""}>Signup</span>
-                            )}</NavLink>
-                        <NavLink to="/auth/login" >
-                            {({ isActive }) => (
-                                <span className={isActive ? "active" : ""}>Login</span>
-                            )}</NavLink>
-                    </>)}
-
-            </div>
-        </div>
+             <div className="top-bar">
+                <div className="user">
+                    <h3>{user}</h3>
+                    <h6>{role}</h6>
+                </div>
+                <div className="logout">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 9V5.25A2.25 2.25 0 0 1 10.5 3h6a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 16.5 21h-6a2.25 2.25 0 0 1-2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H2.25" />
+                    </svg>
+                    <button onClick={(e) => {handleLogout()}}>Logout</button>
+                </div>
+              </div>
     )
 }
 

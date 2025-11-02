@@ -6,7 +6,7 @@ import { NavLink } from "react-router-dom"
 import btnHandlers from "../../../btnHandlers"
 
 function Login() {
-    const [email, setEmail] = useState("")
+    const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
 
     const { token, setToken, setError, error, setSuccess, success } = useContext(AuthContext)
@@ -23,7 +23,7 @@ function Login() {
                 headers: {
                     "Content-type": "application/json"
                 },
-                body: JSON.stringify({ email, password })
+                body: JSON.stringify({ username, password })
 
             })
 
@@ -55,15 +55,17 @@ function Login() {
                 </div>}
 
             <div className="loginForm">
+                <h2 className="loginH2">Login </h2>
                 <form onSubmit={handleSubmit}>
-                    <label htmlFor="email">Email: </label>
+                    <label htmlFor="email">Username: </label>
                     <input
-                        type="email"
-                        value={email}
+                        type="text"
+                        value={username}
                         id="email"
-                        placeholder="Email"
-                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Username"
+                        onChange={(e) => setUsername(e.target.value)}
                         required
+                        
                     />
                     <label htmlFor="password">Password: </label>
                     <input

@@ -1,3 +1,6 @@
+.wrapper {
+    background-color: hsl(10, 0%, 92%);
+}
 .wrapper form {
     display: flex;
     flex-direction: column;
@@ -6,12 +9,18 @@
     gap: 1rem;
     font-size: 1.2rem;
     padding: 1rem;
+
+}
+
+label{
+    color: rgb(73, 86, 97);
 }
 
 .wrapper form input[type='text'], textarea {
    height: 30px;
-   border-color: rgb(45, 45, 45);
-   border-radius: 4px;
+   border: none;
+   background-color: rgb(192, 194, 196);
+   padding: .5rem;
 }
 
 .checkbox {
@@ -21,7 +30,6 @@
 }
 .checkbox input {
    transform: scale(2.5);
-    outline: darkblue;
 }
 
 .createBtn {
@@ -44,6 +52,10 @@
 .cancelBtn {
     background-color: rgb(211, 2, 2);
     
+}
+
+#category {
+    height: 30px;
 }
 
 .error, .success {

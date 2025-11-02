@@ -6,12 +6,16 @@ body {
 .loginForm {
     min-width: 280px;
     max-width: 400px;
-    padding: 2rem;
+    padding: 3rem;
     margin: 6rem auto;
     background-color: white;
     box-shadow: 2px 2px 7px 0px gray;
     font-size: 1.3rem;
     border-radius: .5rem;
+}
+
+.loginH2 {
+    text-align: center;
 }
 
 .signupForm {
@@ -29,14 +33,14 @@ input:focus {
 }
 
 .loginForm form input {
-    height: 2rem;
+    height: 2.3rem;
     border: 1px solid rgba(65, 64, 64, 0.6);
     border-radius: .3rem;
-    padding: .2rem;
+    padding: .4rem;
 }
 
 .btn {
-    height: 2rem;
+    height: 2.3rem;
     border: 2px solid rgb(34, 132, 245);
     border-radius: .3rem;
     display: block;

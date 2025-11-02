@@ -1,17 +1,18 @@
 import { useContext, useState } from "react"
 import { AuthContext } from "../../App"
-import "../../styles/posts.css"
+import "../../styles/createPost.css"
 import { Editor } from "@tinymce/tinymce-react"
 import btnHandlers from "../../../btnHandlers"
 import { editorConfig } from "../../../editorConfig"
 
 
 const apiKey = import.meta.env.VITE_TINYMCE_API_KEY
-function Posts() {
+function CreatePost() {
     const [title, setTitle] = useState("")
     const [content, setContent] = useState("")
     const [imageUrl, setImageUrl] = useState("")
     const [published, setPublilshed] = useState(false)
+    const [selectedCategory, setSelected] = useState("")
     const { token, setToken, success, setSuccess } = useContext(AuthContext)
     const [error, setError] = useState("")
 
@@ -19,17 +20,24 @@ function Posts() {
         const status = e.target.checked;
         setPublilshed(status)
     }
+
+    const handleChange = (e) => {
+        e.preventDefault()
+        setSelected(e.target.value)
+        console.log(selectedCategory)
+    }
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("")
         setSuccess("")
+        console.log(selectedCategory)
         const res = await fetch("http://localhost:3030/api/posts", {
             method: "POST",
             headers: {
                 Authorization: `Bearer ${token}`,
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ title, content, imageUrl, published })
+            body: JSON.stringify({ title, content, imageUrl, published, selectedCategory })
         })
 
         const data = await res.json()
@@ -94,10 +102,24 @@ function Posts() {
                         onChange={handleCheckbox}
                     />
                 </div>
+                <select name="selectedCategory" id="category" onChange={handleChange}>
+                    <option value=""  hidden>Choose a Category</option>
+                    <option value="Backend">Backend</option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Api">Api</option>
+                    <option value="Interviews">Interviews</option>
+                    <option value="React">React</option>
+                    <option value="Business">Business</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Teaching">Teaching</option>
+                    <option value="Business">Business</option>
+                    <option value="Others">Others</option>
+
+                </select>
                 <button type="submit" className="createBtn">Create Post</button>
             </form>
         </div>
     )
 }
 
-export default Posts
+export default CreatePost

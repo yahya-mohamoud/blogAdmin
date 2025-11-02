@@ -2,7 +2,7 @@ import { createContext, useEffect, useState } from 'react'
 // import './App.css'
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import Login from './components/auth/Login'
-import Posts from './components/posts/Posts'
+import Posts from './components/posts/CreatePost.jsx'
 import Navbar from './components/Navbar'
 import Signup from './components/auth/Signup'
 import Home from "./components/Home.jsx"
@@ -10,16 +10,18 @@ import { jwtDecode } from 'jwt-decode'
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx'
 import EditPost from './components/posts/EditPost.jsx'
 import Users from './components/users/Users.jsx'
-import Forget from './components/auth/Reset.jsx'
-import ConfirmEmail from './components/auth/ConfirmEmail.jsx'
-import Reset from './components/auth/Reset.jsx'
+import Error from './components/Error.jsx'
+import Sidebar from './components/Sidebar.jsx'
+import Layout from './components/Layout.jsx'
+import Published from './components/posts/Published.jsx'
+import Unpublished from './components/posts/Unpublished.jsx'
 export const AuthContext = createContext()
 function App() {
-  const [token, setToken] = useState("")
+  const [token, setToken] = useState(null)
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
-  const [refresh, setRefresh] = useState()
-
+  const [refresh, setRefresh] = useState(0)
+const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const storedToken = localStorage.getItem("token")
@@ -30,32 +32,63 @@ function App() {
         setToken(storedToken)
       }
     }
+    setLoading(false)
   }, [])
 
   function logout() {
     localStorage.removeItem("token")
-    setToken(null)
+    setToken("")
   }
 
   return (
     <AuthContext.Provider value={{ token, setToken, logout, success, setSuccess, error, setError, refresh, setRefresh }}>
       <BrowserRouter>
-        <Navbar />
+      {loading ? (
+        <div className="loading">Loading.....</div>
+      ): (
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path='/auth/login' element={<Login />} />
-          <Route path='/auth/signup' element={<Signup />} />
-          <Route path='/auth/confirm' element={<ConfirmEmail />} />
-          <Route path='/auth/reset' element={<Reset />} />
+          <Route element={<Layout />}>
+            <Route path="/" element={
+              <ProtectedRoute>
+                <Home />
+              </ProtectedRoute>
+            }/>
+
           <Route path='/posts/create' element={
             <ProtectedRoute>
               <Posts />
             </ProtectedRoute>
           }
           />
-          <Route path='/posts/:id/edit' element={<EditPost />} />
-          <Route path='/users' element={<Users />} />
+          <Route path='/posts/:id/edit' element={
+            <ProtectedRoute>
+              <EditPost />
+            </ProtectedRoute>
+            } />
+          <Route path='/users' element={
+             <ProtectedRoute>
+              <Users />
+            </ProtectedRoute>
+            } />
+          <Route path="/published" element={
+            <ProtectedRoute>
+              <Published />
+            </ProtectedRoute>
+            
+            } />
+          <Route path="/unpublished" element={
+            <ProtectedRoute>
+              <Unpublished />
+            </ProtectedRoute>
+            
+            } />
+          </Route>
+
+          <Route path='*' element={<Error />} />
+          <Route path='/auth/login' element={<Login />} />
+          <Route path='/auth/signup' element={<Signup />} />
         </Routes>
+        )}
       </BrowserRouter>
     </AuthContext.Provider>
   )
@@ -64,10 +97,10 @@ function App() {
 function isTokenExpired(token) {
   try {
     const decoded = jwtDecode(token);
-    if (!decoded.exp) return false; // no expiry claim, assume valid
+    if (!decoded.exp) return false; 
     return decoded.exp * 1000 < Date.now();
   } catch (e) {
-    return true; // invalid token
+    return true; 
   }
 }
 

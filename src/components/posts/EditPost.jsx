@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "../../App"
 import {  useNavigate, useParams } from "react-router-dom"
 import { Editor } from "@tinymce/tinymce-react"
-import image from "../../assets/image.png"
+import "../../styles/createPost.css"
 import { editorConfig } from "../../../editorConfig"
 import btnHandlers from "../../../btnHandlers"
 const apiKey = import.meta.env.VITE_TINYMCE_API_KEY
@@ -13,9 +13,16 @@ function EditPost() {
     const [title, setTitle] = useState("")
     const [imageUrl, setImageURL] = useState("")
     const [published, setPublilshed] = useState(false)
+    const [selectedCategory, setSelected] = useState("")
+
     const { id } = useParams()
     const navigate = useNavigate()
 
+     const handleChange = (e) => {
+        e.preventDefault()
+        setSelected(e.target.value)
+        console.log(selectedCategory)
+    }
     useEffect(() => {
         const fetchPost = async () => {
             try {
@@ -23,7 +30,9 @@ function EditPost() {
                     method: "GET",
                     headers: {
                         Authorization: `Bearer ${token}`,
+                        "Content-type": "application/json",
                     },
+                    
                 })
 
                 const data = await res.json()
@@ -77,7 +86,7 @@ function EditPost() {
     }
     
     return (
-        <div className="posts-wrapper">
+        <div className="wrapper">
             {error &&
                 <div className="error">
                     <h4>{error}</h4>
@@ -118,6 +127,21 @@ function EditPost() {
                     placeholder="Post image Url"
                     required
                 />
+
+                 <select name="selectedCategory" id="category" onChange={handleChange}>
+                    <option value=""  hidden>Choose a Category</option>
+                    <option value="Backend">Backend</option>
+                    <option value="Frontend">Frontend</option>
+                    <option value="Api">Api</option>
+                    <option value="Interviews">Interviews</option>
+                    <option value="React">React</option>
+                    <option value="Business">Business</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Teaching">Teaching</option>
+                    <option value="Business">Business</option>
+                    <option value="Others">Others</option>
+
+                </select>
                 <div className="checkbox">
                     <label htmlFor="checkbox">Publish the Post:</label>
                     <input

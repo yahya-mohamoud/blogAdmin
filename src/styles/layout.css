@@ -1,0 +1,19 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+.appLayout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    grid-template-rows: 50px 1fr;
+    min-height: 100vh;
+}
+
+.nav {
+    grid-area: 1 / 2 / 2 / 3;
+}
+
+.main {
+     grid-area: 2 / 2 / 3 / 3;
+}
