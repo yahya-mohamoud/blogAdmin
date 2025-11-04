@@ -15,6 +15,8 @@ import Sidebar from './components/Sidebar.jsx'
 import Layout from './components/Layout.jsx'
 import Published from './components/posts/Published.jsx'
 import Unpublished from './components/posts/Unpublished.jsx'
+import Category from './components/categories/Category.jsx'
+import SingleCategory from './components/categories/SingleCategory.jsx'
 export const AuthContext = createContext()
 function App() {
   const [token, setToken] = useState(null)
@@ -79,6 +81,18 @@ const [loading, setLoading] = useState(true)
           <Route path="/unpublished" element={
             <ProtectedRoute>
               <Unpublished />
+            </ProtectedRoute>
+            
+            } />
+          <Route path="/categories" element={
+            <ProtectedRoute>
+              <Category />
+            </ProtectedRoute>
+            
+            } />
+          <Route path="/categories/:id" element={
+            <ProtectedRoute>
+              <SingleCategory />
             </ProtectedRoute>
             
             } />

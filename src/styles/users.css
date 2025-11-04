@@ -1,6 +1,11 @@
+.userBox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
 .userCard {
-    width: 300px;
-    background-color: darkblue;
+    min-width: 300px;
+    background-color: rgb(100, 100, 102);
     margin: 1rem;
     padding: 1rem;
     color: white;

@@ -37,7 +37,7 @@ function CreatePost() {
                 Authorization: `Bearer ${token}`,
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ title, content, imageUrl, published, selectedCategory })
+            body: JSON.stringify({ title, content, imageUrl, published, categoryName: selectedCategory })
         })
 
         const data = await res.json()

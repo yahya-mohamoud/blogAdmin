@@ -24,7 +24,6 @@ const deletePost = async (id, setError, setRefresh, token) => {{
                 return
             }
             const data = await res.json()
-            setRefresh((prev) => prev + 1)
         } catch (error) {
             setError(error)
             console.log(error)
@@ -33,7 +32,7 @@ const deletePost = async (id, setError, setRefresh, token) => {{
 const editPost = (postID) => {{
 
 }}
-const TogglePublish = async (id, token, toggle, setError, setRefresh) => {{
+const TogglePublish = async (id, token, toggle, setError) => {{
  try {
             const res = await fetch(`http://localhost:3030/api/posts/${toggle}`, {
                 method: "PATCH",
@@ -49,7 +48,6 @@ const TogglePublish = async (id, token, toggle, setError, setRefresh) => {{
                 return
             }
             const data = await res.json()
-            setRefresh((prev) => prev + 1)
         } catch (error) {
             console.log(error)
             setError(error)

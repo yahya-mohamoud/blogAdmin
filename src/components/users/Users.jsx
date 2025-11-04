@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "../../App"
+import { NavLink } from "react-router"
 import "../../styles/users.css"
 function Users() {
   const [users, setUsers] = useState([])
@@ -44,13 +45,17 @@ function Users() {
       setError(error)
     }
   }
-
+  console.log(users)
   return (
-    <div>
+    <div className="userBox">
       {users.map((user) => {
         return <div className="userCard" key={user.id}>
           <h3>@{user.username}</h3>
           <p><em>{user.email}</em></p>
+          <p>Author of <span>{user.posts.length}</span> posts</p>
+          <NavLink to="users/posts">See posts</NavLink>
+          <p>Author of <span>{user.Comment.length} Comments</span></p>
+          <NavLink to="users/posts">See Comments</NavLink>
           <div className="user-btns">
           <button className="userbtn update">Update</button>
           <button className="userbtn delete" onClick={() => {handleDelete(user.id)}}>Delete</button>
