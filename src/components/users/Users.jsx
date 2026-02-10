@@ -1,20 +1,19 @@
 import { useContext, useEffect, useState } from "react"
-import { AuthContext } from "../../App"
-import { NavLink } from "react-router"
+import { AuthContext } from "../context/AuthContext"
+import { NavLink, Link } from "react-router-dom"
 import "../../styles/users.css"
 function Users() {
   const [users, setUsers] = useState([])
   const { setError, token, refresh, setRefresh } = useContext(AuthContext);
 
   useEffect(() => {
-    try {
 
-    } catch (error) {
-      setError()
-    }
     const fetchUsers = async () => {
       const res = await fetch("http://localhost:3030/api/users/allusers", {
         method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
       })
 
       const data = await res.json()
@@ -31,14 +30,14 @@ function Users() {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
-          "Content-Type":"application/json",
+          "Content-Type": "application/json",
         },
       })
 
       const data = await res.json()
-      if(!res.ok) {
+      if (!res.ok) {
         setError(data.message)
-      } 
+      }
       console.log("delete was successfull")
       setRefresh((prev) => prev + 1)
     } catch (error) {
@@ -53,16 +52,26 @@ function Users() {
           <h3>@{user.username}</h3>
           <p><em>{user.email}</em></p>
           <p>Author of <span>{user.posts.length}</span> posts</p>
-          <NavLink to="users/posts">See posts</NavLink>
+          <Link
+            to={`/users/${user.id}/posts`}
+            state={{ user }}
+          >
+            See posts
+          </Link>
           <p>Author of <span>{user.Comment.length} Comments</span></p>
-          <NavLink to="users/posts">See Comments</NavLink>
+          <Link
+            to={`/users/${user.id}/comments`}
+            state={{ user }}
+          >
+            See Comments
+          </Link>
           <div className="user-btns">
-          <button className="userbtn update">Update</button>
-          <button className="userbtn delete" onClick={() => {handleDelete(user.id)}}>Delete</button>
-          <button className="userbtn block">Block</button>
+            <button className="userbtn update">Update</button>
+            <button className="userbtn delete" onClick={() => { handleDelete(user.id) }}>Delete</button>
+            <button className="userbtn block">Block</button>
           </div>
           <br />
-      </div>
+        </div>
       })}
     </div>
   )

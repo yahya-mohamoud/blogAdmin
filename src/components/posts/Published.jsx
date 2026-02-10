@@ -1,22 +1,23 @@
-import  { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { AuthContext } from '../../App'
+import { AuthContext } from '../context/AuthContext'
 import "../../styles/published.css"
 import btnHandlers from '../../../btnHandlers'
 import Posts from './Posts'
 function Published() {
     const [posts, setPosts] = useState([])
-    const {token, setError, error, success, setSuccess, refresh} = useContext(AuthContext)
-    
-    useEffect(()=> {
+    const { accessToken, setError, error, success, setSuccess, refresh } = useContext(AuthContext)
+
+    useEffect(() => {
         const fetchData = async () => {
             try {
-                
+
                 const res = await fetch('http://localhost:3030/api/posts/published', {
                     method: "GET",
+                    credentials: "include",
                     headers: {
                         "Content-Type": "application/json",
-                        Authorization: `Bearer ${token}`
+                        Authorization: `Bearer ${accessToken}`
                     }
                 })
 
@@ -28,18 +29,18 @@ function Published() {
             }
         }
         fetchData()
-    }, [token])
+    }, [accessToken])
 
-  return (
-    <Posts 
-        posts={posts}
-        token={token}
-        setError={setError}
-        setSuccess={setSuccess}
-        action={"un-Publish"}
-        toggle={"unPublish"}
-   />
-  )
+    return (
+        <Posts
+            posts={posts}
+            token={accessToken}
+            setError={setError}
+            setSuccess={setSuccess}
+            action={"un-Publish"}
+            toggle={"unPublish"}
+        />
+    )
 }
 
 export default Published

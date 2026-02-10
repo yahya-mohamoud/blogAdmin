@@ -1,20 +1,31 @@
 import { useContext, useState } from "react"
-import { AuthContext } from "../../App"
+import { AuthContext } from "../context/AuthContext"
 import "../../styles/createPost.css"
 import { Editor } from "@tinymce/tinymce-react"
 import btnHandlers from "../../../btnHandlers"
 import { editorConfig } from "../../../editorConfig"
+import { supabase } from "../../supabase-client"
 
 
 const apiKey = import.meta.env.VITE_TINYMCE_API_KEY
 function CreatePost() {
     const [title, setTitle] = useState("")
     const [content, setContent] = useState("")
-    const [imageUrl, setImageUrl] = useState("")
+    // const [imageUrl, setImageUrl] = useState("")
     const [published, setPublilshed] = useState(false)
     const [selectedCategory, setSelected] = useState("")
-    const { token, setToken, success, setSuccess } = useContext(AuthContext)
+    const { accessToken, setAccessToken, success, setSuccess } = useContext(AuthContext)
     const [error, setError] = useState("")
+    const [file, setFile] = useState(null)
+    const [preview, setPreview] = useState(null)
+    const [uploading, setUploading] = useState(false)
+
+    const handleFileChange = (e) => {
+        const selectedFile = e.target.files[0];
+        setFile(selectedFile);
+        setPreview(URL.createObjectURL(selectedFile)); // Show user what they picked
+    };
+
 
     const handleCheckbox = (e) => {
         const status = e.target.checked;
@@ -30,25 +41,53 @@ function CreatePost() {
         e.preventDefault();
         setError("")
         setSuccess("")
-        console.log(selectedCategory)
-        const res = await fetch("http://localhost:3030/api/posts", {
-            method: "POST",
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ title, content, imageUrl, published, categoryName: selectedCategory })
-        })
+        let imageUrl;
+        try {
 
-        const data = await res.json()
-        if (!res.ok) {
-            setError(data.message)
-            console.log(data.message)
+            if (file) {
+                const fileExt = file.name.split('.').pop();
+                const filename = `${Date.now()}.${fileExt}`
+
+                const { data, error } = await supabase.storage
+                    .from('Blog')
+                    .upload(filename, file)
+
+                console.log(error)
+
+                const { data: urlData } = supabase.storage
+                    .from('Blog')
+                    .getPublicUrl(filename)
+
+                imageUrl = urlData.publicUrl
+
+            }
+
+
+            console.log(selectedCategory)
+            const res = await fetch("http://localhost:3030/api/posts", {
+                method: "POST",
+                headers: {
+                    Authorization: `Bearer ${accessToken}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ title, content, imageUrl, published, categoryName: selectedCategory })
+            })
+
+            const data = await res.json()
+            if (!res.ok) {
+                setError(data.message)
+                console.log(data.message)
+            }
+            setSuccess("Post Created successfully")
+            setContent("")
+            imageUrl = ""
+            setTitle("")
+        } catch (error) {
+            console.log(error)
+
+        } finally {
+            setUploading(false)
         }
-        setSuccess("Post Created successfully")
-        setContent("")
-        setImageUrl("")
-        setTitle("")
     }
 
     return (
@@ -84,7 +123,7 @@ function CreatePost() {
                     placeholder="Post content"
                 />
                 <label htmlFor="image">Post image</label>
-                <input
+                {/* <input
                     id="image"
                     type="text"
                     name="imageUrl"
@@ -92,7 +131,9 @@ function CreatePost() {
                     onChange={(e) => setImageUrl(e.target.value)}
                     placeholder="Post image Url"
                     required
-                />
+                /> */}
+                <input type="file" accept="image/*" onChange={handleFileChange} />
+                {preview && <img src={preview} alt="Preview" style={{ width: '200px' }} />}
                 <div className="checkbox">
                     <label htmlFor="checkbox">Publish the Post:</label>
                     <input
@@ -103,16 +144,15 @@ function CreatePost() {
                     />
                 </div>
                 <select name="selectedCategory" id="category" onChange={handleChange}>
-                    <option value=""  hidden>Choose a Category</option>
+                    <option value="" hidden>Choose a Category</option>
                     <option value="Backend">Backend</option>
                     <option value="Frontend">Frontend</option>
-                    <option value="Api">Api</option>
+                    <option value="API">Api</option>
                     <option value="Interviews">Interviews</option>
                     <option value="React">React</option>
                     <option value="Business">Business</option>
                     <option value="Learning">Learning</option>
                     <option value="Teaching">Teaching</option>
-                    <option value="Business">Business</option>
                     <option value="Others">Others</option>
 
                 </select>

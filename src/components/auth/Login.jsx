@@ -1,25 +1,31 @@
 import { useState, useEffect, useContext } from "react"
 import "../../styles/login.css"
-import { useNavigate } from "react-router-dom"
-import { AuthContext } from "../../App"
-import { NavLink } from "react-router-dom"
+import { jwtDecode } from 'jwt-decode'
+import { useNavigate, NavLink } from "react-router-dom"
+import { AuthContext } from "../context/AuthContext"
 import btnHandlers from "../../../btnHandlers"
-
 function Login() {
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
-
-    const { token, setToken, setError, error, setSuccess, success } = useContext(AuthContext)
+    const { accessToken, setAccessToken, setError, error, setSuccess, success } = useContext(AuthContext)
     const navigate = useNavigate();
 
-
+    useEffect(() => {
+        let user;
+        if (accessToken) {
+            const decoded = jwtDecode(accessToken)
+            user = decoded.user.toUpperCase()
+            navigate('/')
+        }
+    }, [accessToken, navigate])
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("")
         setSuccess("")
         try {
-            const res = await fetch("http://localhost:3030/api/auth/login", {
+            const res = await fetch("http://localhost:3030/api/auth/adminlogin", {
                 method: "POST",
+                credentials: "include",
                 headers: {
                     "Content-type": "application/json"
                 },
@@ -33,8 +39,8 @@ function Login() {
                 setError(data.message)
                 return;
             }
-            localStorage.setItem("token", data.token)
-            setToken(data.token)
+            // localStorage.setItem("token", data.token)
+            setAccessToken(data.accessToken)
             setSuccess(data.message)
             navigate('/')
         } catch (error) {
@@ -65,7 +71,7 @@ function Login() {
                         placeholder="Username"
                         onChange={(e) => setUsername(e.target.value)}
                         required
-                        
+
                     />
                     <label htmlFor="password">Password: </label>
                     <input

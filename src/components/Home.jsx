@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
-import { AuthContext } from "../App"
+import { AuthContext } from "./context/AuthContext"
 import { jwtDecode } from 'jwt-decode'
 import "../styles/login.css"
 import image from "../assets/image.png"
@@ -9,16 +9,16 @@ import Published from './posts/Published'
 function Home() {
     const [publishedPosts, setPublishedPost] = useState([])
     const [unpublishedPosts, setUnPublishedPost] = useState([])
-    const { token, success, setSuccess } = useContext(AuthContext)
+    const { accessToken, success, setSuccess } = useContext(AuthContext)
     const [error, setError] = useState("")
     const [refresh, setRefresh] = useState(0)
 
 
     let user;
-    if (token) {
-        const decoded = jwtDecode(token)
-        user = decoded.user.toUpperCase()
-    }
+    // if (accessToken) {
+    //     const decoded = jwtDecode(accessToken)
+    //     user = decoded.user.toUpperCase()
+    // }
 
     const handleCloseBtn = (e) => {
         e.preventDefault()
@@ -47,7 +47,7 @@ function Home() {
                 <div className="great">
                     <h1>welcome again {user}</h1>
                 </div>
-                    <Published />
+                <Published />
             </section>
         </div>
     )

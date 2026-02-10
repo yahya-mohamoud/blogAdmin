@@ -1,12 +1,12 @@
 import React, { useContext, useState, useEffect } from 'react'
 import { useLocation, NavLink } from 'react-router-dom'
-import { AuthContext } from '../../App'
+import { AuthContext } from '../context/AuthContext'
 import Published from '../posts/Published';
 import Posts from '../posts/Posts';
 
 function SingleCategory() {
     const [category, setCategory] = useState([]);
-    const { token, setError, setSuccess, } = useContext(AuthContext)
+    const { accessToken, setError, setSuccess, } = useContext(AuthContext)
     const location = useLocation()
 
     const { state } = location
@@ -16,8 +16,9 @@ function SingleCategory() {
             try {
                 const res = await fetch(`http://localhost:3030/api/posts/categories/${id}`, {
                     method: "GET",
+                    credentials: "include",
                     headers: {
-                        Authorization: `Bearer ${token}`,
+                        Authorization: `Bearer ${accessToken}`,
                         "Content-Type": "application/json"
                     }
                 })
@@ -33,7 +34,6 @@ function SingleCategory() {
     }, [])
 
     if (category.length === 0) {
-        console.log("true")
         return <div className='no-posts'>
             <h3>OOPS!!!</h3>
             <p>There is no posts under this Category</p>
@@ -41,26 +41,25 @@ function SingleCategory() {
         </div>
     }
 
-    console.log(category)
     return (
         <div className='publishedPost-wrapper'>
             {category.map((cat) => {
                 return (
-                    <>
+                    <div key={cat.id}>
                         <h2>{cat.categories.categoryName}</h2>
-                        <div className="published-posts">
-                            <div className="post" key={cat.post.id}>
+                        <div className="published-posts" >
+                            <div className="post" >
                                 <img src={cat.post.imageUrl} alt="post image" />
                                 <h2>{cat.post.title} </h2>
                                 {/* <p> by {cat.post.author.username}</p> */}
                                 <div className="actions">
-                                    <button className="action publish" onClick={() => { btnHandlers.TogglePublish(cat.post.id, token, toggle, setError, setSuccess) }}>Publish</button>
+                                    <button className="action publish" onClick={() => { btnHandlers.TogglePublish(cat.post.id, accessToken, toggle, setError, setSuccess) }}>Publish</button>
                                     <button className="action edit"><NavLink to={`/posts/${cat.post.id}/edit`}>Edit</NavLink></button>
                                     <button className="action dlt" onClick={() => btnHandlers.deletePost(cat.post.id, setError, setSuccess, token)}>Delete</button>
                                 </div>
                             </div>
                         </div>
-                    </>
+                    </div>
                 )
             })}
         </div>

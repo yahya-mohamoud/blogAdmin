@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react"
-import { AuthContext } from "../../App"
-import {  useNavigate, useParams } from "react-router-dom"
+import { AuthContext } from "../context/AuthContext"
+import { useNavigate, useParams } from "react-router-dom"
 import { Editor } from "@tinymce/tinymce-react"
 import "../../styles/createPost.css"
 import { editorConfig } from "../../../editorConfig"
@@ -18,7 +18,7 @@ function EditPost() {
     const { id } = useParams()
     const navigate = useNavigate()
 
-     const handleChange = (e) => {
+    const handleChange = (e) => {
         e.preventDefault()
         setSelected(e.target.value)
         console.log(selectedCategory)
@@ -32,7 +32,7 @@ function EditPost() {
                         Authorization: `Bearer ${token}`,
                         "Content-type": "application/json",
                     },
-                    
+
                 })
 
                 const data = await res.json()
@@ -56,16 +56,16 @@ function EditPost() {
         e.preventDefault()
         try {
             const res = await fetch(`http://localhost:3030/api/posts/${id}`, {
-                method: "PATCH", 
+                method: "PATCH",
                 headers: {
                     Authorization: `Bearer ${token}`,
-                    "Content-Type":"application/json"
+                    "Content-Type": "application/json"
                 },
-                body: JSON.stringify({content, title, published, imageUrl})
+                body: JSON.stringify({ content, title, published, imageUrl })
             })
 
             const data = await res.json()
-            if(!res.ok) {
+            if (!res.ok) {
                 setError(data.message)
                 console.log(data.message)
             }
@@ -84,18 +84,18 @@ function EditPost() {
     const handleCancelBtn = () => {
         navigate("/")
     }
-    
+
     return (
         <div className="wrapper">
             {error &&
                 <div className="error">
                     <h4>{error}</h4>
-                    <button onClick={(e) => {btnHandlers.handleCloseBtn(e, setError)}}>X</button>
+                    <button onClick={(e) => { btnHandlers.handleCloseBtn(e, setError) }}>X</button>
                 </div>}
             {success &&
                 <div className="success">
                     <h4>{success}</h4>
-                    <button onClick={(e) => {btnHandlers.handleSuccessBtn(e, setSuccess)}}>X</button>
+                    <button onClick={(e) => { btnHandlers.handleSuccessBtn(e, setSuccess) }}>X</button>
                 </div>}
             <form onSubmit={handleEditPost}>
                 <label htmlFor="title">Post Title</label>
@@ -128,8 +128,8 @@ function EditPost() {
                     required
                 />
 
-                 <select name="selectedCategory" id="category" onChange={handleChange}>
-                    <option value=""  hidden>Choose a Category</option>
+                <select name="selectedCategory" id="category" onChange={handleChange}>
+                    <option value="" hidden>Choose a Category</option>
                     <option value="Backend">Backend</option>
                     <option value="Frontend">Frontend</option>
                     <option value="Api">Api</option>

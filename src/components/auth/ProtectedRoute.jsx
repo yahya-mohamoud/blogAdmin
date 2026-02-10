@@ -1,12 +1,16 @@
 import { Navigate } from "react-router-dom"
-import  {AuthContext} from "../../App"
+import { AuthContext } from "../context/AuthContext"
 import { useContext } from "react"
 
-function ProtectedRoute({children}) {
-    const {token} = useContext(AuthContext)
-    if(!token) {
-        return <Navigate to="/auth/login" replace/>
-    }
+function ProtectedRoute({ children }) {
+  const { accessToken, loading } = useContext(AuthContext)
+
+  if (loading) {
+    return <h1>Loading....</h1>
+  }
+  if (!accessToken) {
+    return <Navigate to="/auth/login" replace />
+  }
   return children
 }
 

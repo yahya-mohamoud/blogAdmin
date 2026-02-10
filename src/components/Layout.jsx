@@ -11,7 +11,6 @@ function Layout() {
             </div>
             <div className="side">
                 <Sidebar />
-
             </div>
             <div className="main">
                 <Outlet />
